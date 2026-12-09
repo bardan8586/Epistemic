@@ -1,0 +1,26 @@
+# model weights (downloaded by ./run.sh)
+models/
+*.gguf
+*.safetensors.index.json
+
+# llama.cpp prebuilt binaries (downloaded by ./run.sh)
+bin/
+
+# python envs and caches
+.venv*/
+venv/
+__pycache__/
+*.pyc
+
+# logs and scratch
+*.log
+scratch/
+
+# belief databases created at runtime
+*.db
+*.db-journal
+*.sqlite
+
+# os / editor
+.DS_Store
+.ipynb_checkpoints/
