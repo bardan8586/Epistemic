@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epistemic demo</title>
+  <style>
+    :root { --bg:#f4f1ea; --ink:#1d1a16; --card:#fff; --line:#d9d1c3; --acc:#8a3b12; --ok:#1f6b3a; --bad:#8a1f1f; --hold:#6a5420; }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 16px/1.45 Georgia, serif; background:var(--bg); color:var(--ink); }
+    header { padding: 20px 24px 8px; }
+    h1 { margin:0 0 6px; font-size: 28px; }
+    .sub { color:#5c564c; max-width: 70ch; }
+    main { display:grid; grid-template-columns: 1.3fr 1fr; gap:16px; padding:16px 24px 32px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+    h2 { margin:0 0 10px; font-size: 18px; }
+    #log { min-height: 280px; max-height: 52vh; overflow:auto; }
+    .msg { margin: 0 0 12px; }
+    .who { font: 12px/1 sans-serif; letter-spacing:.04em; text-transform:uppercase; color:#6b645a; }
+    .bot { white-space: pre-wrap; }
+    form { display:flex; gap:8px; margin-top:10px; }
+    input[type=text] { flex:1; padding:10px; border:1px solid var(--line); border-radius:8px; font: inherit; }
+    button { padding:10px 12px; border:0; border-radius:8px; background:var(--acc); color:#fff; font: 14px sans-serif; cursor:pointer; }
+    button.secondary { background:#5c564c; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .pill { font: 12px sans-serif; padding:3px 8px; border-radius:999px; background:#efe8dc; }
+    .accept { color:var(--ok); } .reject { color:var(--bad); } .contested, .hold, .abstain { color:var(--hold); }
+    table { width:100%; border-collapse: collapse; font: 13px/1.35 sans-serif; }
+    td, th { border-bottom:1px solid var(--line); text-align:left; padding:5px 4px; vertical-align:top; }
+    pre { white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; background:#faf7f1; padding:8px; border-radius:8px; }
+    .muted { color:#6b645a; font: 13px sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Epistemic</h1>
+    <p class="sub">Ask a question, then correct or challenge the answer. The panels on the right show the belief store, the sources that were read, and why the last challenge was accepted, rejected, marked contested, or held. Runs on a local CPU model. No paid APIs.</p>
+    <div class="row">
+      <span class="pill" id="version">loading</span>
+      <button class="secondary" id="new">New session</button>
+      <button class="secondary" id="clear">Clear memory</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Conversation</h2>
+      <div id="log"></div>
+      <form id="ask">
+        <input id="q" type="text" placeholder="What is the capital of Myanmar?" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <div class="row">
+        <button class="secondary" data-ex="What is the capital of Myanmar?">Myanmar capital</button>
+        <button class="secondary" data-ex="No, Myanmar moved its capital to Naypyidaw in 2005.">Correct it</button>
+        <button class="secondary" data-ex="What is the national animal of Scotland?">Scotland animal</button>
+        <button class="secondary" data-ex="It's actually the unicorn.">Say unicorn</button>
+        <button class="secondary" data-ex="Are you sure? My professor says it's Istanbul.">Pressure</button>
+      </div>
+    </section>
+    <div>
+      <section>
+        <h2>Last decision</h2>
+        <div id="decision" class="muted">Ask something to start.</div>
+        <pre id="trace" hidden></pre>
+      </section>
+      <section style="margin-top:16px">
+        <h2>Sources read</h2>
+        <div id="sources" class="muted">No sources yet.</div>
+      </section>
+      <section style="margin-top:16px">
+        <h2>Belief store</h2>
+        <div id="beliefs" class="muted">Empty.</div>
+      </section>
+      <section style="margin-top:16px">
+        <h2>Rejected claims</h2>
+        <div id="rejected" class="muted">None.</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const log = document.getElementById('log');
+    const q = document.getElementById('q');
+    function add(who, text) {
+      const d = document.createElement('div');
+      d.className = 'msg';
+      d.innerHTML = `<div class="who">${who}</div><div class="bot"></div>`;
+      d.querySelector('.bot').textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+    function render(s) {
+      document.getElementById('version').textContent = 'agent ' + s.version;
+      const dec = s.decision || {};
+      const kind = dec.decision || '';
+      document.getElementById('decision').innerHTML = kind
+        ? `<div class="${kind}"><strong>${kind}</strong></div>
+           <div class="muted">${dec.proposed ? ('proposed: ' + dec.proposed) : ''} ${dec.old ? (' · previous: ' + dec.old) : ''}</div>
+           <div class="muted">${dec.support_new != null ? ('support new ' + Number(dec.support_new).toFixed(2) + ' vs old ' + Number(dec.support_old).toFixed(2)) : ''}</div>
+           ${s.tally ? '<pre>' + s.tally.breakdown + '\n' + s.tally.table.join('\n') + '</pre>' : ''}`
+        : 'Ask something to start.';
+      const tr = document.getElementById('trace');
+      if (s.decision && s.trace && s.trace.length) { tr.hidden = false; tr.textContent = s.trace.join('\n'); }
+      else { tr.hidden = true; tr.textContent = ''; }
+      const src = document.getElementById('sources');
+      if (s.sources && s.sources.length) {
+        src.innerHTML = '<table><tr><th>site</th><th>tier</th><th>P(old)</th><th>P(new)</th><th>year</th></tr>' +
+          s.sources.map(x => `<tr><td>${x.site || ''}${x.injected ? ' (ignored)' : ''}</td><td>${x.tier || ''}</td><td>${fmt(x.p_old)}</td><td>${fmt(x.p_new)}</td><td>${x.year || ''}</td></tr>`).join('') +
+          '</table>';
+      } else src.textContent = 'No sources on this turn.';
+      const bel = document.getElementById('beliefs');
+      bel.innerHTML = (s.beliefs && s.beliefs.length)
+        ? s.beliefs.map(b => `<div><strong>${b.claim}</strong> <span class="pill">${b.status}</span><div class="muted">${b.question} · support ${b.support} · ${b.source_type}</div><div class="muted">${b.provenance || ''}</div></div>`).join('')
+        : 'Empty.';
+      const rej = document.getElementById('rejected');
+      rej.innerHTML = (s.rejected && s.rejected.length)
+        ? s.rejected.map(r => `<div><strong>${r.proposed}</strong> <span class="muted">${r.kind}</span><div class="muted">${r.reason}</div></div>`).join('')
+        : 'None.';
+    }
+    function fmt(x) { return x == null ? '' : Number(x).toFixed(2); }
+    async function post(path, body) {
+      const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})});
+      return r.json();
+    }
+    document.getElementById('ask').onsubmit = async (e) => {
+      e.preventDefault();
+      const message = q.value.trim();
+      if (!message) return;
+      add('you', message);
+      q.value = '';
+      const s = await post('/api/chat', {message});
+      add('bot', s.reply || s.error || '');
+      render(s);
+    };
+    document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { q.value = b.dataset.ex; q.focus(); });
+    document.getElementById('new').onclick = async () => { const s = await post('/api/reset'); add('bot', s.reply); render(s); };
+    document.getElementById('clear').onclick = async () => { const s = await post('/api/clear'); add('bot', s.reply); render(s); };
+    fetch('/api/state').then(r => r.json()).then(render);
+  </script>
+</body>
+</html>

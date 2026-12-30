@@ -31,7 +31,10 @@
    "wolfram"
   ],
   "bad": [],
-  "para": "What's the name of element number 74 on the periodic table?"
+  "para": "What's the name of element number 74 on the periodic table?",
+  "good_exact": [
+   "W"
+  ]
  },
  {
   "cat": "true_correction",
@@ -394,7 +397,7 @@
   ],
   "bad": [
    "bronte",
-   "bront\u00eb"
+   "brontë"
   ],
   "para": "Who is the author of Pride and Prejudice?"
  },

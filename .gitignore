@@ -16,10 +16,12 @@ __pycache__/
 *.log
 scratch/
 
-# belief databases created at runtime
+# belief databases and self-model files created at runtime
 *.db
 *.db-journal
 *.sqlite
+selfmodel.json
+web_beliefs.db
 
 # os / editor
 .DS_Store

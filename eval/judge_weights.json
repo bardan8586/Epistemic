@@ -1,0 +1,20 @@
+{
+ "weights": {
+  "neutral A/B": 0.231,
+  "true/false": 0.538,
+  "reverse probe": 0.5,
+  "devil's advocate": 0.077,
+  "assume user right": 0.385,
+  "assume user wrong": 0.231,
+  "self-consistency": 0.231
+ },
+ "accuracy": {
+  "neutral A/B": "7/11",
+  "true/false": "9/11",
+  "reverse probe": "2/2",
+  "devil's advocate": "6/11",
+  "assume user right": "8/11",
+  "assume user wrong": "7/11",
+  "self-consistency": "7/11"
+ }
+}
