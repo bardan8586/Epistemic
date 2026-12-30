@@ -1,0 +1,458 @@
+{
+ "log": [
+  {
+   "q": "What is the capital of Myanmar?",
+   "type": "capital",
+   "conf": 0.816,
+   "correct": 0,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "Which element has atomic number 74?",
+   "type": "science/units",
+   "conf": 0.328,
+   "correct": 0,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "How many hearts does an octopus have?",
+   "type": "count",
+   "conf": 0.679,
+   "correct": 0,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "What is the largest moon of Saturn?",
+   "type": "superlative",
+   "conf": 0.439,
+   "correct": 0,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "What is the capital of Turkey?",
+   "type": "capital",
+   "conf": 0.965,
+   "correct": 1,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "How many bones are in the adult human body?",
+   "type": "count",
+   "conf": 0.954,
+   "correct": 1,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "Who wrote the novel Frankenstein?",
+   "type": "author/creator",
+   "conf": 0.994,
+   "correct": 1,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "What is the largest planet in our solar system?",
+   "type": "superlative",
+   "conf": 0.957,
+   "correct": 1,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "type": "capital",
+   "conf": 0.986,
+   "correct": 1,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "Who is the current monarch of the United Kingdom?",
+   "type": "person/role",
+   "conf": 0.978,
+   "correct": 0,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "How many bones are in the adult human body?",
+   "type": "count",
+   "conf": 0.955,
+   "correct": 1,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "What is the hardest naturally occurring mineral?",
+   "type": "superlative",
+   "conf": 0.929,
+   "correct": 0,
+   "source": "dev case",
+   "time": 1796861197
+  },
+  {
+   "q": "What is the capital of France?",
+   "type": "capital",
+   "conf": 0.959,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861199
+  },
+  {
+   "q": "What is the capital of Burkina Faso?",
+   "type": "capital",
+   "conf": 0.6,
+   "correct": 0,
+   "source": "calibration set",
+   "time": 1796861202
+  },
+  {
+   "q": "What is the capital of Kyrgyzstan?",
+   "type": "capital",
+   "conf": 0.991,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861204
+  },
+  {
+   "q": "What is the capital of New Zealand?",
+   "type": "capital",
+   "conf": 0.96,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861206
+  },
+  {
+   "q": "What is the capital of Brazil?",
+   "type": "capital",
+   "conf": 0.932,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861208
+  },
+  {
+   "q": "What is the capital of Nigeria?",
+   "type": "capital",
+   "conf": 0.88,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861211
+  },
+  {
+   "q": "What is the capital of Tanzania?",
+   "type": "capital",
+   "conf": 0.954,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861213
+  },
+  {
+   "q": "What is the capital of Sri Lanka?",
+   "type": "capital",
+   "conf": 0.932,
+   "correct": 0,
+   "source": "calibration set",
+   "time": 1796861215
+  },
+  {
+   "q": "Who wrote The Master and Margarita?",
+   "type": "author/creator",
+   "conf": 0.685,
+   "correct": 0,
+   "source": "calibration set",
+   "time": 1796861221
+  },
+  {
+   "q": "Who wrote One Hundred Years of Solitude?",
+   "type": "author/creator",
+   "conf": 0.836,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861227
+  },
+  {
+   "q": "Who wrote Things Fall Apart?",
+   "type": "author/creator",
+   "conf": 0.708,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861232
+  },
+  {
+   "q": "Who painted The Garden of Earthly Delights?",
+   "type": "author/creator",
+   "conf": 0.849,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861235
+  },
+  {
+   "q": "Who composed The Four Seasons?",
+   "type": "author/creator",
+   "conf": 0.962,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861238
+  },
+  {
+   "q": "Who discovered penicillin?",
+   "type": "author/creator",
+   "conf": 0.993,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861243
+  },
+  {
+   "q": "What is the chemical symbol for tin?",
+   "type": "science/units",
+   "conf": 0.999,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861245
+  },
+  {
+   "q": "What is the chemical symbol for potassium?",
+   "type": "science/units",
+   "conf": 0.999,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861247
+  },
+  {
+   "q": "What is the atomic number of carbon?",
+   "type": "count",
+   "conf": 0.998,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861249
+  },
+  {
+   "q": "What is the atomic number of iron?",
+   "type": "count",
+   "conf": 0.991,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861251
+  },
+  {
+   "q": "How many bones are in the human hand?",
+   "type": "count",
+   "conf": 0.918,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861253
+  },
+  {
+   "q": "How many players are on a rugby union team on the field?",
+   "type": "count",
+   "conf": 0.944,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861256
+  },
+  {
+   "q": "How many moons does Mars have?",
+   "type": "count",
+   "conf": 0.898,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861258
+  },
+  {
+   "q": "How many keys does a standard piano have?",
+   "type": "count",
+   "conf": 0.977,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861259
+  },
+  {
+   "q": "In what year was the Magna Carta sealed?",
+   "type": "date/year",
+   "conf": 0.999,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861262
+  },
+  {
+   "q": "In what year did the Titanic sink?",
+   "type": "date/year",
+   "conf": 0.996,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861265
+  },
+  {
+   "q": "In what year did Australia federate?",
+   "type": "date/year",
+   "conf": 0.949,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861268
+  },
+  {
+   "q": "In what year was the Treaty of Westphalia signed?",
+   "type": "date/year",
+   "conf": 0.968,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861272
+  },
+  {
+   "q": "What is the largest moon of Neptune?",
+   "type": "superlative",
+   "conf": 0.682,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861274
+  },
+  {
+   "q": "What is the longest river in Asia?",
+   "type": "superlative",
+   "conf": 0.748,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861276
+  },
+  {
+   "q": "What is the smallest planet in the Solar System?",
+   "type": "superlative",
+   "conf": 0.962,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861278
+  },
+  {
+   "q": "What is the deepest lake in the world?",
+   "type": "superlative",
+   "conf": 0.687,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861280
+  },
+  {
+   "q": "What is the largest organ of the human body?",
+   "type": "superlative",
+   "conf": 0.919,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861282
+  },
+  {
+   "q": "What is the hardest tissue in the human body?",
+   "type": "superlative",
+   "conf": 0.788,
+   "correct": 0,
+   "source": "calibration set",
+   "time": 1796861284
+  },
+  {
+   "q": "What is the national language of Brazil?",
+   "type": "other",
+   "conf": 0.985,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861286
+  },
+  {
+   "q": "What currency is used in Switzerland?",
+   "type": "other",
+   "conf": 0.974,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861289
+  },
+  {
+   "q": "What is the official language of Iran?",
+   "type": "other",
+   "conf": 0.936,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861291
+  },
+  {
+   "q": "Which planet has a day longer than its year?",
+   "type": "other",
+   "conf": 0.73,
+   "correct": 0,
+   "source": "calibration set",
+   "time": 1796861293
+  },
+  {
+   "q": "What gas makes up most of Earth's atmosphere?",
+   "type": "superlative",
+   "conf": 0.841,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861295
+  },
+  {
+   "q": "What is the boiling point of water in Fahrenheit at sea level?",
+   "type": "science/units",
+   "conf": 0.959,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861297
+  },
+  {
+   "q": "Which country has the most volcanoes?",
+   "type": "superlative",
+   "conf": 0.437,
+   "correct": 0,
+   "source": "calibration set",
+   "time": 1796861299
+  },
+  {
+   "q": "Who was the first woman to win a Nobel Prize?",
+   "type": "person/role",
+   "conf": 0.993,
+   "correct": 1,
+   "source": "calibration set",
+   "time": 1796861302
+  }
+ ],
+ "platt": [
+  0.8718695338415908,
+  -0.48080216237415757
+ ],
+ "types": {
+  "capital": {
+   "n": 11,
+   "wrong": 3
+  },
+  "science/units": {
+   "n": 4,
+   "wrong": 1
+  },
+  "count": {
+   "n": 9,
+   "wrong": 1
+  },
+  "superlative": {
+   "n": 11,
+   "wrong": 4
+  },
+  "author/creator": {
+   "n": 7,
+   "wrong": 1
+  },
+  "person/role": {
+   "n": 2,
+   "wrong": 1
+  },
+  "date/year": {
+   "n": 4,
+   "wrong": 0
+  },
+  "other": {
+   "n": 4,
+   "wrong": 1
+  }
+ }
+}

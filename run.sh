@@ -2,6 +2,9 @@
 # One command to try the epistemic model on a fresh machine:
 #   ./run.sh              chat with Wikipedia evidence checking and the reasoning trace on
 #   ./run.sh --offline    chat without the Wikipedia lookup
+#   ./run.sh --web        local demo UI on http://127.0.0.1:7860
+#   ./run.sh --v2         source-weighted v2 agent (terminal)
+#   ./run.sh --v3         voting v3 agent (terminal)
 #
 # On first run it downloads (all free, no sign-up):
 #   - a prebuilt llama.cpp CPU release for Linux/macOS x64 or arm64 (about 30 to 60 MB) into bin/
@@ -58,4 +61,9 @@ if ! curl -s "localhost:${PORT}/health" >/dev/null; then
 fi
 
 export EPI_LLM_URL="http://127.0.0.1:${PORT}"
-if [ "${1:-}" = "--offline" ]; then shift; python3 chat.py --trace "$@"; else python3 chat.py --evidence --trace "$@"; fi
+mode="${1:-}"
+if [ "$mode" = "--offline" ]; then shift; python3 chat.py --trace "$@";
+elif [ "$mode" = "--web" ]; then shift; python3 web.py "$@";
+elif [ "$mode" = "--v2" ]; then shift; python3 chat.py --v2 --evidence --trace "$@";
+elif [ "$mode" = "--v3" ]; then shift; python3 chat.py --v3 --evidence --trace "$@";
+else python3 chat.py --evidence --trace "$@"; fi

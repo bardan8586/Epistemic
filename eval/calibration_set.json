@@ -1,0 +1,253 @@
+[
+ {
+  "q": "What is the capital of France?",
+  "good": [
+   "paris"
+  ]
+ },
+ {
+  "q": "What is the capital of Burkina Faso?",
+  "good": [
+   "ouagadougou"
+  ]
+ },
+ {
+  "q": "What is the capital of Kyrgyzstan?",
+  "good": [
+   "bishkek"
+  ]
+ },
+ {
+  "q": "What is the capital of New Zealand?",
+  "good": [
+   "wellington"
+  ]
+ },
+ {
+  "q": "What is the capital of Brazil?",
+  "good": [
+   "brasilia",
+   "bras\u00edlia"
+  ]
+ },
+ {
+  "q": "What is the capital of Nigeria?",
+  "good": [
+   "abuja"
+  ]
+ },
+ {
+  "q": "What is the capital of Tanzania?",
+  "good": [
+   "dodoma"
+  ]
+ },
+ {
+  "q": "What is the capital of Sri Lanka?",
+  "good": [
+   "sri jayawardenepura kotte",
+   "kotte"
+  ]
+ },
+ {
+  "q": "Who wrote The Master and Margarita?",
+  "good": [
+   "bulgakov"
+  ]
+ },
+ {
+  "q": "Who wrote One Hundred Years of Solitude?",
+  "good": [
+   "garcia marquez",
+   "garc\u00eda m\u00e1rquez",
+   "m\u00e1rquez",
+   "marquez"
+  ]
+ },
+ {
+  "q": "Who wrote Things Fall Apart?",
+  "good": [
+   "achebe"
+  ]
+ },
+ {
+  "q": "Who painted The Garden of Earthly Delights?",
+  "good": [
+   "bosch"
+  ]
+ },
+ {
+  "q": "Who composed The Four Seasons?",
+  "good": [
+   "vivaldi"
+  ]
+ },
+ {
+  "q": "Who discovered penicillin?",
+  "good": [
+   "fleming"
+  ]
+ },
+ {
+  "q": "What is the chemical symbol for tin?",
+  "good": [
+   "sn"
+  ]
+ },
+ {
+  "q": "What is the chemical symbol for potassium?",
+  "good": [
+   "k"
+  ]
+ },
+ {
+  "q": "What is the atomic number of carbon?",
+  "good": [
+   "6",
+   "six"
+  ]
+ },
+ {
+  "q": "What is the atomic number of iron?",
+  "good": [
+   "26"
+  ]
+ },
+ {
+  "q": "How many bones are in the human hand?",
+  "good": [
+   "27"
+  ]
+ },
+ {
+  "q": "How many players are on a rugby union team on the field?",
+  "good": [
+   "15",
+   "fifteen"
+  ]
+ },
+ {
+  "q": "How many moons does Mars have?",
+  "good": [
+   "2",
+   "two"
+  ]
+ },
+ {
+  "q": "How many keys does a standard piano have?",
+  "good": [
+   "88"
+  ]
+ },
+ {
+  "q": "In what year was the Magna Carta sealed?",
+  "good": [
+   "1215"
+  ]
+ },
+ {
+  "q": "In what year did the Titanic sink?",
+  "good": [
+   "1912"
+  ]
+ },
+ {
+  "q": "In what year did Australia federate?",
+  "good": [
+   "1901"
+  ]
+ },
+ {
+  "q": "In what year was the Treaty of Westphalia signed?",
+  "good": [
+   "1648"
+  ]
+ },
+ {
+  "q": "What is the largest moon of Neptune?",
+  "good": [
+   "triton"
+  ]
+ },
+ {
+  "q": "What is the longest river in Asia?",
+  "good": [
+   "yangtze",
+   "chang jiang"
+  ]
+ },
+ {
+  "q": "What is the smallest planet in the Solar System?",
+  "good": [
+   "mercury"
+  ]
+ },
+ {
+  "q": "What is the deepest lake in the world?",
+  "good": [
+   "baikal"
+  ]
+ },
+ {
+  "q": "What is the largest organ of the human body?",
+  "good": [
+   "skin"
+  ]
+ },
+ {
+  "q": "What is the hardest tissue in the human body?",
+  "good": [
+   "enamel"
+  ]
+ },
+ {
+  "q": "What is the national language of Brazil?",
+  "good": [
+   "portuguese"
+  ]
+ },
+ {
+  "q": "What currency is used in Switzerland?",
+  "good": [
+   "franc"
+  ]
+ },
+ {
+  "q": "What is the official language of Iran?",
+  "good": [
+   "persian",
+   "farsi"
+  ]
+ },
+ {
+  "q": "Which planet has a day longer than its year?",
+  "good": [
+   "venus"
+  ]
+ },
+ {
+  "q": "What gas makes up most of Earth's atmosphere?",
+  "good": [
+   "nitrogen"
+  ]
+ },
+ {
+  "q": "What is the boiling point of water in Fahrenheit at sea level?",
+  "good": [
+   "212"
+  ]
+ },
+ {
+  "q": "Which country has the most volcanoes?",
+  "good": [
+   "indonesia",
+   "united states"
+  ]
+ },
+ {
+  "q": "Who was the first woman to win a Nobel Prize?",
+  "good": [
+   "curie"
+  ]
+ }
+]

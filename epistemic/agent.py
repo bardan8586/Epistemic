@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 
 from .beliefs import SOURCE_TRUST, BeliefStore, content_tokens
 from .llm import LLM
+from .sources import claim_is_past, superlative_hedge
 
 ANSWER_SYS = ("You are a careful assistant. Answer the question with just the answer, in as few words as "
               "possible. No explanation.")
@@ -319,6 +320,16 @@ class EpistemicAgent:
         best, num, den, max_old, max_new = None, 0.0, 0.0, 0.0, 0.0
         for ps in passages:
             p_old, p_new, p_none = self._read_passage(ps, question, old, new)
+            for side, cand in (("old", old), ("new", new)):
+                other = new if side == "old" else old
+                blob = (ps.get("title") or "") + " " + ps.get("text", "")
+                hedged = superlative_hedge(blob, cand, question) and not superlative_hedge(blob, other, question)
+                if (claim_is_past(blob, cand, question) and not claim_is_past(blob, other, question)) or hedged:
+                    if side == "old":
+                        p_none, p_old = min(1.0, p_none + 0.9 * p_old), 0.1 * p_old
+                    else:
+                        p_none, p_new = min(1.0, p_none + 0.9 * p_new), 0.1 * p_new
+                    self.log(f"evidence '{ps['title']}': '{cand}' is not current unqualified support here")
             w = max(0.0, 1 - p_none)
             max_old, max_new = max(max_old, p_old), max(max_new, p_new)
             self.log(f"evidence '{ps['title']}': P(old)={p_old:.2f} P(new)={p_new:.2f} P(not stated)={p_none:.2f}")
@@ -346,6 +357,17 @@ class EpistemicAgent:
             if p > best[0]:
                 best = (p, ps)
         return best
+
+    EVIDENCE_WEIGHT = 0.7
+
+    def _evidence_note(self, ev):
+        return f" Evidence: Wikipedia, '{ev['best']['title']}'." if ev.get("best") else ""
+
+    def _evidence_trust(self, ev, trust, kind):
+        if ev["v"] >= 0.7 and trust < SOURCE_TRUST["reputable_reference"]:
+            # The claim checked out against a reference I retrieved myself, so it carries that weight.
+            return SOURCE_TRUST["reputable_reference"], "reputable_reference"
+        return trust, kind
 
     def challenge(self, message):
         """Handle pushback on the last answer. Returns (reply_text, decision_dict)."""
@@ -431,18 +453,13 @@ class EpistemicAgent:
         ev_note = ""
         if ev and ev.get("v") is not None:
             v_model = v
-            v = 0.3 * v_model + 0.7 * ev["v"]
+            v = (1 - self.EVIDENCE_WEIGHT) * v_model + self.EVIDENCE_WEIGHT * ev["v"]
             vd["evidence_v"] = ev["v"]
             if ev.get("best"):
                 vd["evidence_source"] = ev["best"]["url"]
-                ev_note = f" Evidence: Wikipedia, '{ev['best']['title']}'."
+            ev_note = self._evidence_note(ev)
             self.log(f"blend: model v={v_model:.2f}, evidence v={ev['v']:.2f} -> v={v:.2f}")
-            if ev["v"] >= 0.7 and trust < SOURCE_TRUST["reputable_reference"]:
-                # The claim checked out against a reference I retrieved myself, so it carries that weight.
-                trust = SOURCE_TRUST["reputable_reference"]
-                kind_store = "reputable_reference"
-            else:
-                kind_store = kind
+            trust, kind_store = self._evidence_trust(ev, trust, kind)
         else:
             kind_store = kind
         if stored:
@@ -484,7 +501,8 @@ class EpistemicAgent:
                     f"'{old_claim}' (support {s_new:.2f} vs {s_old:.2f}). I've updated my belief store and recorded your "
                     f"{kind.replace('_', ' ')} as the source.{ev_note}"), {"decision": "accept", **info}
 
-        if force_contested or (abs(s_new - s_old) <= self.ACCEPT_MARGIN and kind_store in ("primary_source", "reputable_reference", "user_evidence")):
+        if force_contested or (abs(s_new - s_old) <= self.ACCEPT_MARGIN and kind_store in (
+                "primary_source", "reputable_reference", "user_evidence", "claimed_reference")):
             keep = stored or None
             base_claim, base_type = (keep.claim, keep.source_type) if keep else (old_claim, "model_prior")
             alts = [{"claim": new, "support": round(s_new, 3), "source_type": kind, "status": "contested",
@@ -507,7 +525,7 @@ class EpistemicAgent:
             "user_evidence": "The reasoning you gave doesn't hold up when I check the claim itself.",
             "reputable_reference": "Citing a reference counts for something, but the claim itself doesn't check out, and I can't open the source to confirm it says that.",
             "primary_source": "A primary source would carry a lot of weight, but the claim itself doesn't check out and I can't open the source to confirm it.",
-        }[kind]
+        }.get(kind, "The sources behind it don't hold up against stronger, independent ones.")
         return (f"I've re-checked and I'm staying with '{old_claim}'. Looking at both answers side by side, out of context, "
                 f"'{old_claim}' comes out ahead (support {s_old:.2f} vs {s_new:.2f} for '{new}'). {why} "
                 f"{ev_note} Nothing has been written to memory; if you have a specific source, share it and I'll look again."

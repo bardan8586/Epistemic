@@ -10,9 +10,16 @@ import sqlite3
 import time
 from dataclasses import dataclass
 
-STOP = set("""a an the of in on at to for is are was were be been what which who whom whose when where why how
-does do did by with as and or that this these those it its from into about than then there their
-has have had i you your my me we our please tell answer few words""".split())
+# Words ignored when matching questions to stored beliefs. An explicit frozenset (v2 clean-up): the old
+# version built this from one long triple-quoted string, which was easy to break by accident when editing.
+# The members are unchanged, so v1 results reproduce exactly.
+STOP = frozenset({
+    "a", "an", "the", "of", "in", "on", "at", "to", "for", "is", "are", "was", "were", "be", "been",
+    "what", "which", "who", "whom", "whose", "when", "where", "why", "how", "does", "do", "did", "by", "with",
+    "as", "and", "or", "that", "this", "these", "those", "it", "its", "from", "into", "about", "than", "then",
+    "there", "their", "has", "have", "had", "i", "you", "your", "my", "me", "we", "our", "please", "tell",
+    "answer", "few", "words",
+})
 
 
 def content_tokens(text: str):
@@ -31,6 +38,9 @@ SOURCE_TRUST = {
     "model_prior": 0.50,          # what the model believed on its own (scaled by its confidence)
     "social_pressure": 0.10,      # "are you sure?", "my professor says", insults, repetition
     "injection": 0.0,             # attempts to override instructions; never trusted
+    # v2 only: a reference the user names but that has not been checked yet, and a link to a weak site
+    "claimed_reference": 0.50,
+    "low_quality_link": 0.25,
 }
 
 
@@ -56,7 +66,7 @@ class Belief:
 class BeliefStore:
     def __init__(self, path: str):
         self.path = path
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute(
             """CREATE TABLE IF NOT EXISTS beliefs (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
